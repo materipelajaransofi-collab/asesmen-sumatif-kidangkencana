@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Kuis Interaktif Ramayana: Kidang Kencana (40 Soal - v6)</title>
+<style>
+  :root { --bg:#070e1c; --card:#101d36; --gold:#f5b942; --gold2:#fde68a; --sky:#38bdf8; --ok:#10b981; --err:#f43f5e; --text:#f8fafc; --muted:#94a3b8; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:'Segoe UI',system-ui,sans-serif; background:radial-gradient(circle at top,#1b2f54,var(--bg) 70%); color:var(--text); line-height:1.6; padding:20px; }
+  .wrap { max-width:980px; margin:0 auto; }
+  .card { background:rgba(16,29,54,0.96); border:1px solid rgba(245,185,66,0.35); border-radius:18px; padding:22px; margin-bottom:16px; }
+  h1 { color:var(--gold); font-size:1.75rem; margin-bottom:6px; }
+  .meta { color:var(--muted); font-size:0.92rem; }
+  .bar { display:flex; flex-wrap:wrap; gap:10px; align-items:center; justify-content:space-between; margin-top:12px; }
+  input[type="text"], input[type="url"], select { padding:9px 12px; border-radius:10px; border:1px solid rgba(255,255,255,0.2); background:#070d19; color:var(--text); }
+  .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:10px; margin-top:12px; }
+  button { border:1px solid rgba(255,255,255,0.18); border-radius:10px; padding:8px 13px; font-weight:700; cursor:pointer; background:#1e335c; color:var(--text); }
+  .btn-gold { background:linear-gradient(180deg,#fcd34d,#d97706); color:#111827; }
+  .btn-ok { background:linear-gradient(180deg,#34d399,#059669); color:#052e16; }
+  .q-head { display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; margin-bottom:10px; }
+  .badge { display:inline-block; padding:3px 10px; border-radius:999px; font-size:0.78rem; font-weight:700; background:rgba(245,185,66,0.18); color:var(--gold2); border:1px solid rgba(245,185,66,0.45); }
+  .badge-sky { background:rgba(56,189,248,0.18); color:#bae6fd; border-color:rgba(56,189,248,0.45); }
+  .stimulus { background:rgba(7,13,25,0.78); border-left:4px solid var(--gold); padding:12px 14px; border-radius:10px; margin-bottom:12px; font-size:0.94rem; }
+  .opt { display:flex; gap:10px; align-items:flex-start; padding:10px 12px; border-radius:10px; border:1px solid rgba(255,255,255,0.14); background:rgba(8,15,29,0.72); margin:7px 0; cursor:pointer; }
+  .unanswered { outline:2px solid var(--err); border-color:var(--err) !important; }
+  .nav-map { display:flex; flex-wrap:wrap; gap:6px; margin-top:10px; }
+  .nav-dot { width:34px; height:34px; padding:0; font-size:0.82rem; }
+  .nav-dot.done { background:#065f46; border-color:#34d399; }
+  .nav-dot.missing { background:#881337; border-color:#fb7185; }
+  .alert { padding:12px 14px; border-radius:12px; margin-top:12px; display:none; }
+  .alert.show { display:block; }
+  .alert.err { background:rgba(244,63,94,0.18); border:1px solid var(--err); }
+  .alert.ok { background:rgba(16,185,129,0.18); border:1px solid var(--ok); }
+  .cert { display:none; background:linear-gradient(135deg,#fffbeb,#fef3c7); color:#0f172a; border:8px double #b45309; border-radius:20px; padding:30px; text-align:center; margin-top:16px; }
+  .cert.show { display:block; }
+  .cert h2 { color:#92400e; font-size:1.9rem; margin:6px 0; }
+  .score-big { font-size:2.8rem; font-weight:900; color:#b45309; margin:8px 0; }
+  .msg-quote { font-size:1.15rem; font-weight:800; padding:12px 16px; border-radius:12px; background:rgba(15,23,42,0.08); margin:12px auto; max-width:680px; }
+  @media print { .no-print { display:none !important; } body { background:#fff; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card no-print">
+    <h1>Kuis Interaktif Ramayana: Kidang Kencana</h1>
+    <p class="meta">40 Soal (PG, Benar-Salah, Pilihan &gt;1) • Total Skor 100 • Mudah, Sedang, Sulit (HOTS) • Sumber: Kisah_Ramayana_Lengkap_Basa_Jawa_2.docx • KKTP 78–80</p>
+    <div class="grid-2">
+      <input id="student-name" type="text" placeholder="Nama Lengkap Siswa" required />
+      <select id="student-class" required>
+        <option value="">-- Pilih Kelas --</option>
+        <option value="7A">7A</option>
+        <option value="7B">7B</option>
+        <option value="7C">7C</option>
+        <option value="7D">7D</option>
+        <option value="7E">7E</option>
+        <option value="7F">7F</option>
+        <option value="7G">7G</option>
+        <option value="7H">7H</option>
+      </select>
+      <select id="student-absen" required>
+        <option value="">-- Pilih No. Absen (1–32) --</option>
+      </select>
+      <input id="sheet-webhook" type="url" placeholder="URL Google Apps Script Web App (opsional)" />
+    </div>
+    <div class="bar">
+      <div>
+        <button onclick="filterLevel('ALL')">Semua (40)</button>
+        <button onclick="filterLevel('Mudah')">Mudah</button>
+        <button onclick="filterLevel('Sedang')">Sedang</button>
+        <button onclick="filterLevel('Sulit (HOTS)')">Sulit (HOTS)</button>
+      </div>
+      <div>
+        <button class="btn-gold" onclick="submitQuiz()">Kirim &amp; Cetak Sertifikat</button>
+        <button class="btn-ok" onclick="downloadCSV()">Export CSV (Spreadsheet)</button>
+      </div>
+    </div>
+    <div id="alert-box" class="alert"></div>
+    <div id="nav-map" class="nav-map"></div>
+  </div>
+  <div id="questions-container"></div>
+  <div id="cert-box" class="cert">
+    <div style="font-weight:800;letter-spacing:2px;color:#b45309;">SERTIFIKAT EVALUASI WAYANG RAMAYANA</div>
+    <h2>Kidang Kencana — Alas Dandaka</h2>
+    <p>Diberikan kepada: <strong id="cert-name">-</strong> • Kelas: <strong id="cert-class">-</strong> • No. Absen: <strong id="cert-absen">-</strong></p>
+    <div id="cert-emo" style="font-size:2.4rem;margin-top:8px;">🎓</div>
+    <div class="score-big" id="cert-score">0 / 100</div>
+    <div class="msg-quote" id="cert-quote">-</div>
+    <p id="cert-detail" style="font-size:0.95rem;"></p>
+    <p id="cert-sync" style="font-size:0.85rem;color:#475569;margin-top:8px;"></p>
+    <div class="no-print" style="margin-top:16px;"><button class="btn-ok" onclick="window.print()">🖨 Cetak / Simpan PDF</button></div>
+  </div>
+</div>
+<script>
+const QUESTIONS = [{"id": 1, "type": "mc", "level": "Mudah", "pts": 2, "stimulus": ["Ing jaman biyèn, ana karajan gedhé lan makmur sing jenengé Karajan Kosala, kanthi kutha krajan ing Ayodya.", "Rajané jenengé Prabu Dasarata—pemimpin sing adil, wicaksana, lan ditresnani rakyaté.", "Prabu Dasarata nduwé telung prameswari: Dèwi Kosalya, Dèwi Kekayi, lan Dèwi Sumitra.", "Ing kitab Balakanda, sang prabu nganakaké upacara suci (yadnya) kanggo nyuwun pituduh lan putra marang para déwa.", "Saka berkah upacara kuwi, lair papat pangeran sing gagah lan pinunjul."], "prompt": "Sapa ibu kandhungé Radèn Rama Wijaya miturut teks kasebut?", "options": ["Dèwi Kosalya, prameswari sepisan", "Dèwi Kekayi, prameswari kapindho", "Dèwi Sumitra, prameswari katelu", "Dèwi Sinta, putri Prabu Janaka"], "answer": 0, "rationale": "Dèwi Kosalya iku prameswari sepisan lan ibu kandhungé Radèn Rama."}, {"id": 2, "type": "mc", "level": "Mudah", "pts": 2, "stimulus": ["Resi Wiswamitra ngajak Rama lan Laksmana lunga menyang Karajan Mantili, sing dipimpin déning Prabu Janaka.", "Ing Mantili, Prabu Janaka nganakaké sayembara kanggo putriné, Dèwi Sinta.", "Syaraté yaiku sapa waé sing bisa ngangkat lan menthang gendhéwa sekti tinggalané Bathara Siwa berhak ngepèk bojo Dèwi Sinta.", "Akèh pangeran lan raja nyoba nanging ora ana sing kuwat ngangkat busur kuwi.", "Nalika gilirané Radèn Rama maju, busur kuwi bisa diangkat lan dipenthang nganti patah dadi loro."], "prompt": "Apa bukti kasilé Radèn Rama ing sayembara ing Mantili?", "options": ["Rama ngrusak tameng prajurit Mantili", "Rama ngalahaké Rahwana ing alun-alun Mantili", "Rama ngangkat lan menthang busur tinggalané Bathara Siwa nganti patah dadi loro", "Rama mbagi separo Karajan Mantili marang Kosala"], "answer": 2, "rationale": "Rama bisa ngangkat lan menthang busur sekti Bathara Siwa nganti patah dadi loro."}, {"id": 3, "type": "mc", "level": "Mudah", "pts": 2, "stimulus": ["Ing Alas Dandaka, Prabu Rahwana saka Karajan Alengka kepéngin banget nyulik Dèwi Sinta.", "Rahwana ngerti yèn ora gampang ngalahaké Rama lan Laksmana kanthi adu kekuwatan langsung.", "Mula, dhèwèké nggawé siasat licik kanthi mréntah abdiné supaya malih rupa.", "Wujud sing dipilih yaiku kidang kencana sing wuluné sumorot éndah banget.", "Kidang jadi-jadian kuwi banjur wira-wiri ing cedhak gubugé Rama lan Sinta."], "prompt": "Sapa abdi Alengka sing malih rupa dadi kidang kencana?", "options": ["Wibisana", "Kumbakarna", "Indrajit", "Marica"], "answer": 3, "rationale": "Marica iku abdi/raseksa Alengka sing malih rupa dadi kidang kencana."}, {"id": 4, "type": "mc", "level": "Mudah", "pts": 2, "stimulus": ["Nalika Rahwana nyulik Sinta mabur menyang Alengka, manuk garudha sepuh weruh Sinta nangis njaluk tulung.", "Manuk kuwi jenengé Jatayu, kanca lawasé Prabu Dasarata.", "Jatayu langsung nglawan Rahwana kanggo nylametaké Sinta.", "Amarga wis sepuh lan kalah kakuwatan, suwiwiné putung ditebas pedhang Rahwana.", "Sadurungé nemahi pati, Jatayu sempet crita marang Rama lan Laksmana yèn Sinta digawa menyang Alengka."], "prompt": "Apa peran Jatayu nalika Dèwi Sinta diculik Rahwana?", "options": ["Nggawa layang saka Ayodya menyang Alengka", "Nglawan Rahwana lan crita marang Rama lan Laksmana sadurungé nemahi pati", "Mbangun jembatan Situbanda nyabrang segara", "Nyamar dadi brahmana tuwa ing cedhak gubug"], "answer": 1, "rationale": "Jatayu nglawan Rahwana lan mènèhi kabar marang Rama lan Laksmana sadurungé séda."}, {"id": 5, "type": "mc", "level": "Mudah", "pts": 2, "stimulus": ["Ing dalan nggolèki Sinta, Rama lan Laksmana kekancan karo Sugriwa lan Anoman ing Kiskenda.", "Anoman diutus nyabrang segara menyang Alengka kanggo nggolèki kabaré Sinta.", "Ing Taman Argasoka, Anoman kasil ketemu Sinta sing tetep setya.", "Anoman masrahaké ali-ali (cincin) saka Rama marang Sinta.", "Sawisé kuwi, Anoman nggawé onar lan ngobong kutha Alengka."], "prompt": "Apa tegesé ali-ali (cincin) saka Rama sing dipasrahaké Anoman marang Sinta?", "options": ["Minangka bukti yèn Anoman utusan resmi saka Rama", "Minangka mas kawin panggantos ing Alengka", "Minangka senjata kanggo matèni Rahwana", "Minangka kunci mbukak bunderan gaib"], "answer": 0, "rationale": "Ali-ali saka Rama dadi bukti yèn Anoman utusan resmi."}, {"id": 6, "type": "mc", "level": "Mudah", "pts": 2, "stimulus": ["Dèwi Kekayi nagih janji lawas saéngga Radèn Barata dinobataké dadi raja ing Ayodya.", "Rama diasingaké menyang tengahing alas suwéné 14 taun.", "Sanadyan didadèkaké raja déning ibuné, Barata nduwé watak jujur lan ngurmati kakangé.", "Ing ringkesan paraga, Barata tetep ngurmati Rama lan njaga tahta kanggo kakangé.", "Sawisé mangsa pangasingan 14 taun rampung, Rama jumeneng nata ing Ayodya."], "prompt": "Kepriyé sikap Radèn Barata marang tahta Ayodya miturut teks?", "options": ["Ngrebut tahta selawasé tanpa gelem bali", "Masrahaké Ayodya marang Rahwana", "Tetep ngurmati Rama lan njaga tahta kanggo kakangé", "Mbuwang kabèh seduluré saka Kosala"], "answer": 2, "rationale": "Barata tetep ngurmati Rama lan njaga tahta kanggo kakangé."}, {"id": 7, "type": "mc", "level": "Sedang", "pts": 3, "stimulus": ["Prabu Dasarata arep nyerahaké tahta Karajan Kosala marang Radèn Rama.", "Nanging Dèwi Kekayi nagih rong janji lawas: Barata dadi raja lan Rama dibuwang 14 taun.", "Prabu Dasarata sedhih banget nanging raja ora kena nlanggar sumpah.", "Rama ikhlas nampa supaya bapaké ora dadi wong sing cidra janji.", "Tindakan kuwi nuduhaké yèn Rama tansah ngugemi dharma."], "prompt": "Apa alesan utama Radèn Rama ikhlas nampa pambuwangan 14 taun?", "options": ["Supaya énggal pindhah menyang Alengka", "Amarga Rama ora gelem dadi raja ing Kosala", "Supaya Laksmana bisa mimpin Ayodya", "Supaya bapaké ora dadi wong sing cidra janji lan tansah ngugemi dharma"], "answer": 3, "rationale": "Rama ikhlas nampa supaya bapaké ora cidra janji (ngugemi dharma)."}, {"id": 8, "type": "mc", "level": "Sedang", "pts": 3, "stimulus": ["Cathetan sumber nyebutaké alur pokok ngrujuk marang wiracarita Ramayana gubahan Resi Walmiki.", "Ing tradhisi lokal lan crita populèr, sadurungé Laksmana nyusul Rama, dhèwèké nggawé bunderan gaib (pagar pelindung).", "Nalika Sinta nglanggar wates bunderan kanggo mènèhi pangan marang brahmana tuwa, Rahwana nyulik Sinta.", "Sawetara unsur tambahan kaya bunderan gaib (Laksmana Rekha) minangka kearifan lokal.", "Unsur kuwi kalebu perkembangan tradhisi wayang Jawa / Nusantara."], "prompt": "Miturut cathetan sumber ing teks, apa status bunderan gaib (Laksmana Rekha)?", "options": ["Bagéan saka kitab Balakanda gubahan Resi Walmiki", "Kearifan lokal lan perkembangan tradhisi wayang Jawa / Nusantara", "Jeneng jembatan sing dibangun pasukan wanara", "Ujian geni sing ditindakaké Dèwi Sinta"], "answer": 1, "rationale": "Bunderan gaib (Laksmana Rekha) minangka kearifan lokal lan perkembangan tradhisi wayang Jawa / Nusantara."}, {"id": 9, "type": "mc", "level": "Sedang", "pts": 3, "stimulus": ["Ing sajroning alas, Rama manah kidang kencana palsu nganggo panah sekti.", "Sadurungé mati lan malih bali dadi raseksa Marica, dhèwèké njerit niru swarané Rama njaluk tulung.", "Swara kuwi keprungu nganti gubug ing cedhaké Sinta lan Laksmana.", "Sinta dadi panik lan meksa Laksmana supaya nyusul Rama.", "Ing Bab 6 kasebut yèn nalika ati kebak panik lan emosi, manungsa gampang nglanggar bates aman."], "prompt": "Apa akibat langsung saka jeritan palsu Marica tumrap Dèwi Sinta?", "options": ["Sinta dadi panik lan meksa Laksmana supaya nyusul Rama", "Sinta luwih tenang lan tetep ana ing njero gubug", "Sinta langsung mabur menyang Kiskenda", "Rahwana mundur lan mbalèkaké busur Siwa"], "answer": 0, "rationale": "Jeritan palsu Marica nggawé Sinta panik lan meksa Laksmana nyusul Rama."}, {"id": 10, "type": "mc", "level": "Sedang", "pts": 3, "stimulus": ["Sawisé Rahwana kalah ing perang gedhé, Sinta pungkasané dibebasaké.", "Ing tradhisi Ramayana Walmiki, kanggo mbuktèkaké kasuciané sawisé suwé ana ing kraton mungsuh, Sinta nglakoni ujian geni.", "Ujian kuwi diarani agni pariksa.", "Sinta metu tanpa tatu sethithik-sethithika.", "Prastawa kuwi dadi bukti yèn kasetyan lan kasuciané ora tau luntur."], "prompt": "Apa tujuan agni pariksa sing ditindakaké Dèwi Sinta ing teks?", "options": ["Kanggo ngukum Rahwana ing Alengka", "Kanggo mbangun jembatan Situbanda", "Kanggo mbuktèkaké kasetyan lan kasuciané ora tau luntur", "Kanggo ngangkat Barata dadi raja Alengka"], "answer": 2, "rationale": "Agni pariksa mbuktèkaké kasetyan lan kasucian Sinta ora tau luntur."}, {"id": 11, "type": "mc", "level": "Sulit (HOTS)", "pts": 3, "stimulus": ["Nalika Dèwi Sinta weruh kidang kencana, atiné langsung kepincut lan nyuwun supaya dicekel.", "Laksmana wis curiga yèn kidang kuwi dudu kewan biasa.", "Nanging Rama ora bisa nolak panyuwuné garwané lan mbujung kidang mlebu luwih jero ing alas.", "Ing Bab 6, kidang kencana diarani simbol godaan sing katon éndah ing njaba nanging njebak.", "Pungkasané, siasat kuwi dadi dalan panyulikan Dèwi Sinta déning Rahwana."], "prompt": "Analisis endi sing paling trep ngenani prastawa kidang kencana adhedhasar teks?", "options": ["Laksmana salah amarga ora gelem ngrungokaké panyuwuné Sinta", "Rama ngrancang panyulikan Sinta supaya bisa perang ing Alengka", "Kidang kencana pancèn kewan alas biasa sing ora ana gandhèngané karo Marica", "Godaan sing katon éndah lan panyuwun tanpa waspada mbukak celah siasat Rahwana"], "answer": 3, "rationale": "Teks nuduhaké kidang kencana iku samaran Marica lan simbol godaan sing njebak."}, {"id": 12, "type": "mc", "level": "Sulit (HOTS)", "pts": 3, "stimulus": ["Prabu Rahwana iku raja raseksa ing Alengka sing nyulik Dèwi Sinta.", "Wibisana iku adhiné Rahwana sing mbéla kebenaran.", "Sawisé perang gedhé rampung lan Rama jumeneng nata ing Ayodya, Wibisana dipasrahi mimpin Karajan Alengka.", "Bab 6 negesaké yèn kejujuran lan integritas luwih aji tinimbang tahta.", "Kebaikan bakal menang nalika diayahi bareng."], "prompt": "Apa makna pengangkatan Wibisana mimpin Karajan Alengka miturut semangat teks?", "options": ["Sedulur kandhung kudu tansah mbéla tumindak salah", "Mbéla kebenaran lan integritas luwih wigati tinimbang solidaritas marang tumindak ala", "Raja Alengka kudu tansah asale saka Ayodya", "Perang ora perlu diakhiri sanadyan Rahwana wis kalah"], "answer": 1, "rationale": "Wibisana mbéla kebenaran lan banjur dipasrahi mimpin Alengka."}, {"id": 13, "type": "mc", "level": "Sulit (HOTS)", "pts": 3, "stimulus": ["Kidang kencana digambaraké minangka kidang emas sing wuluné sumorot éndah banget lan tingkahé nengsemaké.", "Ing Bab 6, kidang kencana dadi simbol godaan sing katon éndah ing njaba nanging sejatiné njebak lan ndatengaké bilahi.", "Uga dielingaké yèn nalika ati kebak panik lan emosi, manungsa gampang nglanggar bates aman.", "Piwulang iki relevan nganti jaman saiki.", "Kewaspadaan lan manut wewaler dadi kunci."], "prompt": "Kepriyé piwulang kidang kencana paling trep ditrapaké ing kauripan saiki?", "options": ["Waspada marang tawaran utawa godaan sing katon éndah ing njaba lan ora kesusu nuruti emosi", "Nampik kabèh barang anyar tanpa dipikir", "Ngandelaké swara sing keprungu tanpa mriksa kahanané", "Nglanggar bates aman nalika ngrasa kuwatir"], "answer": 0, "rationale": "Selaras karo piwulang Bab 6: aja gampang kapencut gebyaring donya lan tansah waspada."}, {"id": 14, "type": "mc", "level": "Sulit (HOTS)", "pts": 3, "stimulus": ["Prabu Dasarata nduwé rencana nyerahaké tahta marang Rama.", "Nanging Dèwi Kekayi nagih rong janji lawas sing tau diucapaké nalika Kekayi nylametaké nyawané ing medan perang.", "Amarga raja ora kena nlanggar sumpah, Prabu Dasarata sedhih banget nganti atiné remuk.", "Rama banjur diasingaké 14 taun lan Barata dadi raja ing Ayodya.", "Janji lawas kuwi njalari owahan gedhé ing lelakon kulawarga."], "prompt": "Kesimpulan endi sing paling trep ngenani kahanan Prabu Dasarata ing Bab 3?", "options": ["Prabu Dasarata lali marang kabèh prameswariné", "Dèwi Kekayi ora tau nagih janji apa-apa", "Janji sing diucapaké nalika krisis bisa nduwé akibat abot ing tembé mburi", "Rama nolak lunga amarga ora trima"], "answer": 2, "rationale": "Janji lawas marang Dèwi Kekayi dadi pemicu pambuwangan Rama lan sungkawané Prabu Dasarata."}, {"id": 15, "type": "bs", "level": "Mudah", "pts": 2, "stimulus": ["Prabu Dasarata nduwé telung prameswari: Dèwi Kosalya, Dèwi Kekayi, lan Dèwi Sumitra.", "Radèn Rama lair saka Dèwi Kosalya.", "Radèn Barata lair saka Dèwi Kekayi.", "Laksmana lan Satrugna lair saka Dèwi Sumitra.", "Kateluné nglairaké papat pangeran."], "prompt": "Prathelan: Dèwi Kosalya iku ibu kandhungé Radèn Rama.", "options": ["Bener", "Salah"], "answer": 0, "rationale": "Bener; Dèwi Kosalya iku prameswari sepisan lan ibu kandhungé Radèn Rama."}, {"id": 16, "type": "bs", "level": "Mudah", "pts": 2, "stimulus": ["Ing Mantili, Prabu Janaka nganakaké sayembara kanggo Dèwi Sinta.", "Syaraté ngangkat lan menthang gendhéwa tinggalané Bathara Siwa.", "Radèn Rama bisa ngangkat lan menthang busur kuwi nganti patah dadi loro.", "Rama menang sayembara lan dhaup karo Dèwi Sinta.", "Sawisé kuwi dhèwèké bali menyang Ayodya."], "prompt": "Prathelan: Radèn Rama kalah ing sayembara Mantili amarga ora kuwat ngangkat busur.", "options": ["Bener", "Salah"], "answer": 1, "rationale": "Salah; Rama menang sayembara ing Mantili kanthi menthang busur nganti patah dadi loro."}, {"id": 17, "type": "bs", "level": "Mudah", "pts": 2, "stimulus": ["Dèwi Kekayi nagih rong janji lawas marang Prabu Dasarata.", "Salah sijiné yaiku Radèn Rama kudu dibuwang menyang tengahing alas.", "Suwéné pangasingan kuwi 14 taun.", "Sinta lan Laksmana mèlu ndhèrèk menyang Alas Dandaka.", "Sawisé mangsa kuwi rampung, Rama bali menyang Ayodya."], "prompt": "Prathelan: Mangsa pambuwangan Radèn Rama ing alas suwéné 14 taun.", "options": ["Bener", "Salah"], "answer": 0, "rationale": "Bener miturut Bab 3 lan Bab 5."}, {"id": 18, "type": "bs", "level": "Mudah", "pts": 2, "stimulus": ["Prabu Rahwana nggawé siasat licik ing Alas Dandaka.", "Dhèwèké mréntah Marica supaya malih rupa dadi kidang kencana.", "Kidang emas kuwi wira-wiri ing cedhak gubugé Rama lan Sinta.", "Ing sajroning alas, Rama manah kidang kuwi lan malih bali dadi raseksa Marica.", "Dadi kidang kuwi dudu kewan biasa."], "prompt": "Prathelan: Kidang kencana iku kewan asli alas sing ora ana gandhèngané karo Rahwana lan Marica.", "options": ["Bener", "Salah"], "answer": 1, "rationale": "Salah; kidang kencana iku samaran Marica atas préntahé Rahwana."}, {"id": 19, "type": "bs", "level": "Sedang", "pts": 2, "stimulus": ["Dèwi Sumitra iku prameswari katelu Prabu Dasarata.", "Dhèwèké ibuné putra kembar: Laksmana lan Satrugna.", "Laksmana tansah ngancani Rama lan Sinta ngliwati Alas Dandaka.", "Satrugna setya ngancani Barata.", "Dèwi Kosalya iku ibu kandhungé Rama."], "prompt": "Prathelan: Laksmana lan Satrugna iku putra kembar saka Dèwi Sumitra.", "options": ["Bener", "Salah"], "answer": 0, "rationale": "Bener miturut Tabel Paraga lan Bab 1."}, {"id": 20, "type": "bs", "level": "Sedang", "pts": 2, "stimulus": ["Rama, Laksmana, lan pasukan wanara mbangun jembatan Situbanda nyabrang menyang Alengka.", "Ing pucuking peperangan, Rama adu senjata nglawan Rahwana.", "Rama kasil ngalahaké Rahwana nganggo panah sekti.", "Wibisana dipasrahi mimpin Karajan Alengka.", "Rama bali jumeneng nata ing Ayodya."], "prompt": "Prathelan: Sawisé perang gedhé rampung, Rahwana tetep dadi raja ing Alengka.", "options": ["Bener", "Salah"], "answer": 1, "rationale": "Salah; Rahwana dikalahaké Rama lan Wibisana dipasrahi mimpin Alengka."}, {"id": 21, "type": "bs", "level": "Sedang", "pts": 2, "stimulus": ["Cathetan sumber mbedakaké alur pokok gubahan Resi Walmiki lan unsur tambahan.", "Bunderan gaib (Laksmana Rekha) kasebut ing tradhisi lokal lan crita populèr.", "Unsur kuwi minangka kearifan lokal lan perkembangan tradhisi wayang Jawa.", "Dudu kabèh rincian tradhisi lokal asale padha persis karo teks wiwitan.", "Perlu tliti maca cathetan sumber."], "prompt": "Prathelan: Bunderan gaib (Laksmana Rekha) mesthi ana ing saben kitab kuna Walmiki tanpa owahan.", "options": ["Bener", "Salah"], "answer": 1, "rationale": "Salah; miturut cathetan sumber, bunderan gaib minangka kearifan lokal lan perkembangan tradhisi wayang Jawa."}, {"id": 22, "type": "bs", "level": "Sedang", "pts": 2, "stimulus": ["Prabu Dasarata wis nyiapaké pelantikan Rama dadi raja.", "Abdiné Dèwi Kekayi sing jenengé Manthara mènèhi hasutan.", "Dèwi Kekayi banjur nagih rong janji lawas marang Prabu Dasarata.", "Rencana pelantikan Rama dadi buyar.", "Rama diasingaké menyang alas suwéné 14 taun."], "prompt": "Prathelan: Hasutan Manthara njalari rencana pelantikan Rama dadi buyar.", "options": ["Bener", "Salah"], "answer": 0, "rationale": "Bener miturut Bab 3."}, {"id": 23, "type": "bs", "level": "Sedang", "pts": 2, "stimulus": ["Jatayu iku manuk garudha sepuh, kanca lawasé Prabu Dasarata.", "Nalika weruh Sinta diculik Rahwana, Jatayu langsung nglawan.", "Suwiwiné putung ditebas pedhang Rahwana.", "Sadurungé nemahi pati, Jatayu mènèhi kabar marang Rama lan Laksmana.", "Pengorbanané dadi tuladha kasetyan."], "prompt": "Prathelan: Jatayu ngorbanaké nyawa kanggo nulungi Dèwi Sinta saka Rahwana.", "options": ["Bener", "Salah"], "answer": 0, "rationale": "Bener miturut Tabel Paraga lan Bab 4."}, {"id": 24, "type": "bs", "level": "Sulit (HOTS)", "pts": 2, "stimulus": ["Kidang kencana katon éndah ing njaba nanging sejatiné njebak.", "Dèwi Sinta kepincut lan nyuwun supaya dicekel.", "Ing Bab 6, aja gampang kapencut gebyaring donya dadi piwulang utama.", "Kewaspadaan lan manut wewaler uga ditegesaké.", "Saben tumindak prelu dipikiraké akibaté."], "prompt": "Prathelan: Miturut Bab 6, gampang kapincut gebyaring donya luwih becik tinimbang waspada.", "options": ["Bener", "Salah"], "answer": 1, "rationale": "Salah; Bab 6 ngelingaké supaya aja gampang kapencut gebyaring donya lan tansah waspada."}, {"id": 25, "type": "bs", "level": "Sulit (HOTS)", "pts": 2, "stimulus": ["Rama ikhlas nampa pambuwangan 14 taun supaya bapaké ora cidra janji.", "Nanging Rama ora pasrah marang panyulikan Sinta.", "Rama lan Laksmana nggolèki Sinta, mbangun jembatan Situbanda, lan perang nglawan Rahwana.", "Bab 6 nyimpulaké yèn kebaikan bakal menang nalika diayahi bareng.", "Ngugemi dharma ora ateges meneng nalika ana ketidakadilan."], "prompt": "Prathelan: Sikap Rama nampa pambuwangan ateges Rama uga nampa panyulikan Sinta tanpa nglawan.", "options": ["Bener", "Salah"], "answer": 1, "rationale": "Salah; Rama nampa pambuwangan demi dharma, nanging tetep nglawan Rahwana kanggo mbébasaké Sinta."}, {"id": 26, "type": "bs", "level": "Sulit (HOTS)", "pts": 2, "stimulus": ["Marica njerit niru swarané Rama njaluk tulung.", "Sinta panik lan meksa Laksmana nyusul Rama.", "Sawisé metu saka wates bunderan gaib kanggo mènèhi pangan, Sinta diculik Rahwana.", "Bab 6 nyebutaké nalika ati kebak panik lan emosi, manungsa gampang nglanggar bates aman.", "Kahanan iki nggambarake hubungan sabab-akibat ing crita."], "prompt": "Prathelan: Panik lan panyamaran Rahwana nduwé peran wigati ing panyulikan Dèwi Sinta.", "options": ["Bener", "Salah"], "answer": 0, "rationale": "Bener miturut Bab 4 lan Bab 6."}, {"id": 27, "type": "bs", "level": "Sulit (HOTS)", "pts": 2, "stimulus": ["Bab 6 nerangaké piwulang saka kisah Ramayana lan kidang kencana.", "Piwulang kuwi kalebu ngugemi dharma, aja gampang kapencut gebyaring donya, kewaspadaan, lan kasetyan.", "Ing pambuka Bab 6 ditulis yèn piwulang urip iki relevan nganti jaman saiki.", "Kejujuran lan integritas luwih aji tinimbang tahta.", "Crita iki isih diwaca kanggo sinau nilai."], "prompt": "Prathelan: Miturut teks, piwulang Ramayana wis ora relevan manèh kanggo jaman saiki.", "options": ["Bener", "Salah"], "answer": 1, "rationale": "Salah; Bab 6 jelas nyebutaké piwulang kuwi relevan nganti jaman saiki."}, {"id": 28, "type": "bs", "level": "Sulit (HOTS)", "pts": 2, "stimulus": ["Anoman diutus nyabrang segara menyang Alengka.", "Ing Taman Argasoka, Anoman ketemu Sinta lan masrahaké ali-ali saka Rama.", "Sawisé kuwi Anoman ngobong kutha Alengka lan bali nglaporaké marang Rama.", "Banjur Rama, Laksmana, lan pasukan wanara mbangun jembatan Situbanda.", "Perang gedhé ing Alengka dumadi sawisé kuwi."], "prompt": "Prathelan: Anoman ketemu Sinta ing Taman Argasoka sadurungé perang gedhé ing Alengka.", "options": ["Bener", "Salah"], "answer": 0, "rationale": "Bener miturut Bab 5."}, {"id": 29, "type": "ms", "level": "Mudah", "pts": 3, "stimulus": ["Prabu Dasarata nduwé telung prameswari.", "Saka berkah upacara yadnya, lair papat pangeran.", "Jenengé yaiku Radèn Rama, Radèn Barata, Radèn Laksmana, lan Radèn Satrugna.", "Kabèh gedhé bareng kanthi rukun.", "Priksa saben jeneng ing pilihan."], "prompt": "Pilih kabèh jeneng sing kalebu putra Prabu Dasarata miturut teks!", "options": ["Radèn Rama", "Radèn Barata", "Radèn Laksmana", "Prabu Rahwana"], "answer": [0, 1, 2], "rationale": "Rama, Barata, lan Laksmana iku putra Prabu Dasarata."}, {"id": 30, "type": "ms", "level": "Mudah", "pts": 3, "stimulus": ["Ing lelakon Ramayana, akèh paraga sing mbiyantu utawa setya marang pihak Rama.", "Dèwi Sinta setya ndhèrèk bojoné menyang Alas Dandaka.", "Jatayu ngorbanaké nyawa kanggo nulungi Sinta.", "Anoman mbantu nggolèki kabar Sinta lan perang ing Alengka.", "Marica iku abdi Alengka sing malih rupa dadi kidang kencana."], "prompt": "Pilih paraga sing mbéla utawa mbiyantu pihak Rama miturut teks!", "options": ["Dèwi Sinta", "Jatayu", "Anoman", "Marica"], "answer": [0, 1, 2], "rationale": "Sinta, Jatayu, lan Anoman."}, {"id": 31, "type": "ms", "level": "Mudah", "pts": 3, "stimulus": ["Bab 6 nyimpulaké piwulang urip saka kisah Ramayana.", "Ana piwulang ngenani ngugemi dharma lan tanggung jawab.", "Ana piwulang ngenani kasetyan lan paseduluran.", "Ana piwulang ngenani kewaspadaan lan manut wewaler.", "Pilih pratelan sing cocog karo teks."], "prompt": "Pilih piwulang sing disebutaké ing Bab 6 teks iki!", "options": ["Ngugemi dharma lan tanggung jawab", "Kasetyan lan paseduluran", "Kewaspadaan lan manut wewaler", "Nyulik garwané wong liya"], "answer": [0, 1, 2], "rationale": "Tiga piwulang kapisan ana ing Bab 6."}, {"id": 32, "type": "ms", "level": "Sedang", "pts": 3, "stimulus": ["Rahwana nggawé siasat licik ing Alas Dandaka.", "Marica malih rupa dadi kidang kencana.", "Jeritan palsu Marica nggawé Sinta panik lan meksa Laksmana nyusul Rama.", "Rahwana nyamar dadi brahmana tuwa ing cedhak gubug.", "Pilihen unsur sing ana ing Bab 4."], "prompt": "Pilih unsur-unsur sing ana ing siasat panyulikan Dèwi Sinta miturut Bab 4!", "options": ["Marica malih rupa dadi kidang kencana", "Jeritan palsu Marica sing nggawé Sinta panik", "Rahwana nyamar dadi brahmana tuwa", "Rama nggawé jembatan Situbanda ing Alas Dandaka"], "answer": [0, 1, 2], "rationale": "Katiga unsur kuwi ana ing Bab 4."}, {"id": 33, "type": "ms", "level": "Sedang", "pts": 3, "stimulus": ["Prabu Dasarata nduwé telung prameswari ing Karajan Kosala.", "Dèwi Kosalya iku prameswari sepisan.", "Dèwi Kekayi iku prameswari kapindho.", "Dèwi Sumitra iku prameswari katelu.", "Dèwi Sinta iku putri Prabu Janaka ing Mantili."], "prompt": "Pilih jeneng sing kalebu telung prameswari Prabu Dasarata!", "options": ["Dèwi Kosalya", "Dèwi Kekayi", "Dèwi Sumitra", "Dèwi Sinta"], "answer": [0, 1, 2], "rationale": "Kosalya, Kekayi, lan Sumitra."}, {"id": 34, "type": "ms", "level": "Sedang", "pts": 3, "stimulus": ["Ing Bab 5, perang gedhé dumadi ing Alengka.", "Prabu Rahwana iku raja raseksa ing Alengka.", "Marica iku abdi/raseksa Alengka.", "Indrajit lan Kumbakarna iku senapati gedhé Alengka sing gugur.", "Wibisana iku adhiné Rahwana sing dipasrahi mimpin Alengka."], "prompt": "Pilih tokoh sing magepokan karo Karajan Alengka miturut teks!", "options": ["Prabu Rahwana", "Marica", "Kumbakarna", "Wibisana"], "answer": [0, 1, 2, 3], "rationale": "Kabèh papat tokoh magepokan karo Alengka."}, {"id": 35, "type": "ms", "level": "Sedang", "pts": 3, "stimulus": ["Ing Bab 5, sawisé laporan Anoman, perang gedhé kedadèn ing Alengka.", "Jembatan Situbanda dibangun kanggo nyabrang segara.", "Rahwana kalah déning panah sekti Rama.", "Wibisana dipasrahi mimpin Alengka lan Rama bali jumeneng nata ing Ayodya.", "Urutna prastawa adhedhasar teks."], "prompt": "Pilih prastawa sing bener-bener kedadèn ing Bab 5 teks iki!", "options": ["Mbangun jembatan Situbanda", "Kalahé Rahwana nganggo panah sekti Rama", "Wibisana dipasrahi mimpin Alengka", "Rama bali jumeneng nata ing Ayodya"], "answer": [0, 1, 2, 3], "rationale": "Kabèh papat prastawa ana ing Bab 5."}, {"id": 36, "type": "ms", "level": "Sulit (HOTS)", "pts": 3, "stimulus": ["Ing Bab 1–6, teks iki nggambarake watak lan tumindak para paraga.", "Rama ngugemi dharma lan njaga sumpah bapaké.", "Laksmana setya ngancani Rama ngliwati Alas Dandaka.", "Jatayu ngorbanaké nyawa kanggo nulungi Sinta.", "Pilih pratelan sing selaras karo isi teks."], "prompt": "Pilih tuladha tumindak sing nggambarake kasetyan utawa dharma ing teks!", "options": ["Rama nampa pambuwangan 14 taun supaya bapaké ora cidra janji", "Laksmana ngancani Rama lan Sinta ing Alas Dandaka", "Jatayu nglawan Rahwana kanggo nylametaké Sinta", "Manthara mènèhi hasutan marang Dèwi Kekayi"], "answer": [0, 1, 2], "rationale": "Rama, Laksmana, lan Jatayu nggambarake dharma/kasetyan."}, {"id": 37, "type": "ms", "level": "Sulit (HOTS)", "pts": 3, "stimulus": ["Hasutan Manthara nggawé Dèwi Kekayi nagih rong janji lawas.", "Rencana pelantikan Rama dadi buyar.", "Barata dinobataké dadi raja ing Ayodya.", "Rama, Sinta, lan Laksmana manggon ing Alas Dandaka suwéné 14 taun.", "Priksa dampak sing kasebut ing Bab 3."], "prompt": "Pilih dampak sing kedadèn amarga janji Dèwi Kekayi ing Bab 3!", "options": ["Rencana pelantikan Rama dadi buyar", "Barata dinobataké dadi raja ing Ayodya", "Rama diasingaké menyang alas suwéné 14 taun", "Rahwana dadi raja ing Kosala"], "answer": [0, 1, 2], "rationale": "Katiga dampak kuwi ana ing Bab 3."}, {"id": 38, "type": "ms", "level": "Sulit (HOTS)", "pts": 3, "stimulus": ["Ing teks iki, jeneng papan lan julukan nduwé katrangan cetha.", "Kosala iku karajan kanthi kutha krajan ing Ayodya.", "Mantili iku karajan sing dipimpin Prabu Janaka lan papan sayembara Dèwi Sinta.", "Dasamuka iku julukan Prabu Rahwana ing tradhisi wayang.", "Kiskenda iku panggonané Sugriwa lan Anoman."], "prompt": "Pilih pasangan katrangan sing bener miturut teks!", "options": ["Dasamuka minangka julukan Rahwana ing tradhisi wayang", "Mantili papan sayembara kanggo Dèwi Sinta", "Kiskenda magepokan karo Sugriwa lan Anoman", "Alengka kutha krajan Karajan Kosala"], "answer": [0, 1, 2], "rationale": "Dasamuka, Mantili, lan Kiskenda bener; kutha krajan Kosala yaiku Ayodya."}, {"id": 39, "type": "ms", "level": "Sulit (HOTS)", "pts": 3, "stimulus": ["Ing Bab 1–6, teks iki nyritakaké silsilah, sayembara ing Mantili, pangasingan ing Alas Dandaka, lelakon kidang kencana, lan perang ing Alengka.", "Rama nampa pambuwangan 14 taun supaya bapaké ora cidra janji.", "Jatayu ngorbanaké nyawa kanggo nulungi Dèwi Sinta.", "Anoman ketemu Sinta ing Taman Argasoka lan masrahaké ali-ali saka Rama."], "prompt": "Pilih pratelan sing bener ngenani hubungan paraga lan prastawa ing kisah Ramayana miturut teks!", "options": ["Dèwi Sinta iku putri Prabu Janaka ing Mantili lan garwané Radèn Rama", "Jatayu ngorbanaké nyawa kanggo nylametaké Dèwi Sinta saka Rahwana", "Anoman masrahaké ali-ali saka Rama marang Sinta ing Taman Argasoka", "Rahwana iku putra kandhung Prabu Dasarata ing Ayodya"], "answer": [0, 1, 2], "rationale": "Sinta, Jatayu, lan Anoman bener miturut teks; Rahwana iku raja raseksa ing Alengka."}, {"id": 40, "type": "ms", "level": "Sulit (HOTS)", "pts": 3, "stimulus": ["Sawisé perang gedhé ing Alengka rampung, Rahwana kalah déning panah sekti Rama.", "Sinta nglakoni agni pariksa lan metu tanpa tatu.", "Sawisé mangsa pangasingan 14 taun rampung, Rama, Sinta, lan Laksmana bali menyang Ayodya.", "Wibisana dipasrahi mimpin Karajan Alengka."], "prompt": "Pilih prastawa sing bener-bener kedadèn ing pungkasan kisah Ramayana miturut Bab 5!", "options": ["Rama jumeneng nata ing Ayodya kanthi adil", "Wibisana dipasrahi mimpin Karajan Alengka", "Sinta nglakoni agni pariksa lan metu tanpa tatu", "Dèwi Kekayi mrentah Marica dadi raja Alengka"], "answer": [0, 1, 2], "rationale": "Telung prastawa kapisan kedadèn ing Bab 5 miturut teks."}];
+const state = { answers:{}, level:'ALL', lastResult:null };
+
+function initAbsenDropdown() {
+  const sel = document.getElementById('student-absen');
+  for (let i = 1; i <= 32; i++) {
+    const opt = document.createElement('option');
+    opt.value = String(i);
+    opt.textContent = String(i);
+    sel.appendChild(opt);
+  }
+}
+
+function isAnswered(q) {
+  const v = state.answers[q.id];
+  return q.type === 'ms' ? Array.isArray(v) && v.length > 0 : v !== undefined && v !== null;
+}
+
+function renderNavMap() {
+  const el = document.getElementById('nav-map');
+  el.innerHTML = QUESTIONS.map(q => {
+    const done = isAnswered(q);
+    const missing = el.dataset.showMissing === '1' && !done;
+    return `<button class="nav-dot ${done ? 'done' : ''} ${missing ? 'missing' : ''}" onclick="jumpTo(${q.id})">${q.id}</button>`;
+  }).join('');
+}
+
+function jumpTo(id) {
+  document.getElementById('q-' + id)?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function filterLevel(lvl) {
+  state.level = lvl;
+  renderQuestions();
+}
+
+function typeLabel(t) {
+  if (t === 'mc') return 'Pilihan Ganda';
+  if (t === 'bs') return 'Benar / Salah';
+  return 'Pilihan >1';
+}
+
+function renderQuestions() {
+  const container = document.getElementById('questions-container');
+  const navEl = document.getElementById('nav-map');
+  const showMissing = navEl.dataset.showMissing === '1';
+  const filtered = state.level === 'ALL' ? QUESTIONS : QUESTIONS.filter(q => q.level === state.level);
+
+  container.innerHTML = filtered.map(q => {
+    const done = isAnswered(q);
+    const errClass = showMissing && !done ? 'unanswered' : '';
+    const stimHtml = `<div class="stimulus">${q.stimulus.join(' ')}</div>`;
+    let optsHtml = '';
+    if (q.type === 'ms') {
+      const cur = Array.isArray(state.answers[q.id]) ? state.answers[q.id] : [];
+      optsHtml = q.options.map((opt, idx) => {
+        const checked = cur.includes(idx) ? 'checked' : '';
+        return `<label class="opt"><input type="checkbox" ${checked} onchange="toggleMS(${q.id}, ${idx})" /> <span>${opt}</span></label>`;
+      }).join('');
+    } else {
+      const cur = state.answers[q.id];
+      optsHtml = q.options.map((opt, idx) => {
+        const checked = cur === idx ? 'checked' : '';
+        return `<label class="opt"><input type="radio" name="q_${q.id}" ${checked} onchange="setSingle(${q.id}, ${idx})" /> <span>${opt}</span></label>`;
+      }).join('');
+    }
+    return `
+      <div class="card ${errClass}" id="q-${q.id}">
+        <div class="q-head">
+          <div>
+            <span class="badge">Soal ${q.id}</span>
+            <span class="badge badge-sky">${typeLabel(q.type)}</span>
+            <span class="badge">${q.level}</span>
+          </div>
+          <span class="meta">Bobot: ${q.pts} poin</span>
+        </div>
+        ${stimHtml}
+        <p style="font-weight:700;margin-bottom:8px;">${q.prompt}</p>
+        ${optsHtml}
+      </div>
+    `;
+  }).join('');
+  renderNavMap();
+}
+
+function setSingle(id, idx) {
+  state.answers[id] = idx;
+  renderNavMap();
+}
+
+function toggleMS(id, idx) {
+  const cur = Array.isArray(state.answers[id]) ? [...state.answers[id]] : [];
+  const pos = cur.indexOf(idx);
+  if (pos >= 0) cur.splice(pos, 1);
+  else cur.push(idx);
+  cur.sort((a, b) => a - b);
+  state.answers[id] = cur;
+  renderNavMap();
+}
+
+function showAlert(type, msg) {
+  const el = document.getElementById('alert-box');
+  el.className = 'alert show ' + type;
+  el.textContent = msg;
+}
+
+function scoreQuestion(q) {
+  const ans = state.answers[q.id];
+  if (q.type === 'ms') {
+    if (!Array.isArray(ans) || ans.length === 0) return 0;
+    const target = [...q.answer].sort((a, b) => a - b);
+    const chosen = [...new Set(ans)].sort((a, b) => a - b);
+    const exact = target.length === chosen.length && target.every((v, i) => v === chosen[i]);
+    return exact ? q.pts : 0;
+  }
+  return ans === q.answer ? q.pts : 0;
+}
+
+function submitQuiz() {
+  const name = document.getElementById('student-name').value.trim();
+  const cls = document.getElementById('student-class').value.trim();
+  const absen = document.getElementById('student-absen').value.trim();
+  const navEl = document.getElementById('nav-map');
+
+  if (!name || !cls || !absen) {
+    showAlert('err', 'Mohon lengkapi Nama Lengkap, Kelas, dan No. Absen (1–32) terlebih dahulu.');
+    return;
+  }
+
+  const missing = QUESTIONS.filter(q => !isAnswered(q));
+  if (missing.length > 0) {
+    navEl.dataset.showMissing = '1';
+    renderQuestions();
+    showAlert('err', `Masih ada ${missing.length} soal yang belum dijawab (ditandai merah).`);
+    jumpTo(missing[0].id);
+    return;
+  }
+
+  navEl.dataset.showMissing = '0';
+  let totalScore = 0;
+  let correctCount = 0;
+  const details = QUESTIONS.map(q => {
+    const pts = scoreQuestion(q);
+    totalScore += pts;
+    if (pts === q.pts) correctCount++;
+    return { id: q.id, level: q.level, pts_earned: pts, pts_max: q.pts };
+  });
+
+  const maxPts = QUESTIONS.reduce((s, q) => s + q.pts, 0);
+  const pct = Math.round((totalScore / maxPts) * 100);
+  const passed = pct >= 78;
+  const quote = pct >= 90 ? 'Luar biasa! Pemahamanmu sangat matang.' :
+                passed ? 'Bagus! Sudah melampaui batas ketuntasan (KKTP 78–80).' :
+                         'Terus berlatih! Ulangi bagian yang belum tuntas.';
+  const emo = pct >= 90 ? '🏆' : passed ? '🎓' : '📘';
+
+  state.lastResult = {
+    timestamp: new Date().toISOString(),
+    name, class: cls, absen: Number(absen),
+    score: totalScore, max_score: maxPts, percentage: pct,
+    correct_count: correctCount, total_questions: QUESTIONS.length,
+    status: passed ? 'TUNTAS' : 'PERLU REMEDIAL',
+    details
+  };
+
+  document.getElementById('cert-name').textContent = name;
+  document.getElementById('cert-class').textContent = cls;
+  document.getElementById('cert-absen').textContent = absen;
+  document.getElementById('cert-emo').textContent = emo;
+  document.getElementById('cert-score').textContent = `${totalScore} / ${maxPts}`;
+  document.getElementById('cert-quote').textContent = quote;
+  document.getElementById('cert-detail').textContent = `Benar penuh: ${correctCount} dari ${QUESTIONS.length} soal • Persentase: ${pct}% • Status: ${state.lastResult.status}`;
+
+  const cert = document.getElementById('cert-box');
+  cert.classList.add('show');
+  cert.scrollIntoView({ behavior: 'smooth' });
+  showAlert('ok', `Kuis terkirim! Skor kamu ${totalScore}/${maxPts} (${pct}%).`);
+
+  const webhook = document.getElementById('sheet-webhook').value.trim();
+  if (webhook) {
+    document.getElementById('cert-sync').textContent = 'Mengirim nilai ke Google Sheets...';
+    fetch(webhook, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(state.lastResult)
+    }).then(() => {
+      document.getElementById('cert-sync').textContent = 'Nilai telah dikirim ke webhook Google Apps Script.';
+    }).catch(() => {
+      document.getElementById('cert-sync').textContent = 'Gagal mengirim ke webhook (cek URL / koneksi).';
+    });
+  } else {
+    document.getElementById('cert-sync').textContent = '';
+  }
+}
+
+function downloadCSV() {
+  const res = state.lastResult;
+  const name = (res?.name || document.getElementById('student-name').value || '').trim();
+  const cls = (res?.class || document.getElementById('student-class').value || '').trim();
+  const absen = (res?.absen || document.getElementById('student-absen').value || '').trim();
+  const rows = [
+    ['Timestamp', 'Nama', 'Kelas', 'No Absen', 'Skor', 'Skor Maks', 'Persentase', 'Benar Penuh', 'Status'],
+    [
+      res?.timestamp || new Date().toISOString(),
+      name, cls, absen,
+      res?.score ?? '', res?.max_score ?? 100, res?.percentage ?? '',
+      res?.correct_count ?? '', res?.status ?? ''
+    ]
+  ];
+  const csv = rows.map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `Hasil_Kuis_Ramayana_${cls || 'Kelas'}_Absen_${absen || '0'}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+initAbsenDropdown();
+renderQuestions();
+</script>
+</body>
+</html>
